@@ -1,0 +1,117 @@
+:root {
+  color-scheme: light;
+  --bg: #f3efe6;
+  --ink: #1d1914;
+  --muted: #6b6256;
+  --line: #ddd4c4;
+  --card: #fffaf3;
+  --copper: #9a3412;
+  --ok: #166534;
+  --warn: #a16207;
+  --bad: #9f1239;
+  --idle: #57534e;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 "Segoe UI", sans-serif;
+}
+
+.top, .summary, .channels, .panel {
+  width: min(1080px, calc(100% - 32px));
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 32px 0 8px;
+}
+
+h1, h2 { font-weight: 620; letter-spacing: -0.03em; margin: 0; }
+h1 { font-size: 40px; }
+h2 { font-size: 20px; }
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--copper);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.lede, .panel-head p, .updated, .empty { color: var(--muted); }
+.lede { max-width: 46rem; margin: 8px 0 0; }
+.updated { margin: 8px 0 0; white-space: nowrap; }
+
+.summary, .channels {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.channels { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.card, .panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.card { padding: 16px 18px; }
+.card span, .metric span { display: block; color: var(--muted); font-size: 13px; }
+.card strong, .metric strong { display: block; margin-top: 4px; font-size: 28px; letter-spacing: -0.04em; }
+
+.panel { margin-top: 16px; padding: 8px 8px 12px; }
+.panel-head { padding: 12px 12px 4px; }
+.panel-head p { margin: 6px 0 0; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 10px 12px; border-top: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-size: 12px; font-weight: 650; letter-spacing: 0.04em; text-transform: uppercase; }
+code { font-family: "Cascadia Mono", ui-monospace, monospace; font-size: 12px; }
+
+.chip {
+  display: inline-flex;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.chip.delivered, .chip.healthy { background: #dcfce7; color: var(--ok); }
+.chip.retrying, .chip.sending, .chip.queued, .chip.degraded { background: #fef3c7; color: var(--warn); }
+.chip.dead, .chip.down { background: #ffe4e6; color: var(--bad); }
+.chip.idle { background: #f5f5f4; color: var(--idle); }
+
+button {
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: white;
+  padding: 7px 12px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+button:disabled { opacity: 0.5; cursor: wait; }
+
+.empty, .error { padding: 12px; }
+.error { color: var(--bad); width: min(1080px, calc(100% - 32px)); margin: 12px auto 32px; }
+.dead-row, .delivery-note { color: var(--muted); font-size: 13px; }
+
+@media (max-width: 800px) {
+  .top, .summary, .channels { display: block; }
+  .card, .metric { margin-top: 12px; }
+  .updated { white-space: normal; }
+  table { display: block; overflow-x: auto; }
+}

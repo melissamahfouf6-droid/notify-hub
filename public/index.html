@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Notify Hub</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%239a3412'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div>
+        <p class="eyebrow">Delivery operations</p>
+        <h1>Notify Hub</h1>
+        <p class="lede">Signed events in. WhatsApp, email, and webhooks out. Failures land in a queue you can replay.</p>
+      </div>
+      <p id="updated" class="updated">Loading deliveries…</p>
+    </header>
+
+    <section class="summary" id="summary" aria-live="polite"></section>
+    <section class="channels" id="channels"></section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Recent deliveries</h2>
+      </div>
+      <div id="deliveries"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Dead letters</h2>
+        <p>Permanent failures and exhausted retries. Replay puts the delivery back on the worker.</p>
+      </div>
+      <div id="dead"></div>
+    </section>
+
+    <p id="error" class="error" hidden></p>
+    <script src="/app.js"></script>
+  </body>
+</html>
